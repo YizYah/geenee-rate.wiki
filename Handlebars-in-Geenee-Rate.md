@@ -1,6 +1,6 @@
 ![handlebar](images/handlebars.gif)
 
-One goal of the geeneerate package is to make it as simple as possible to use handlebars.  The package gives you a lot of built in context and other tools to make it easier to create complex file templates quickly.
+One goal of the geenee-rate package is to make it as simple as possible to use handlebars.  The package gives you a lot of built in context and other tools to make it easier to create complex file templates quickly.
 
 Once you know the basics of [Handlebars](https://handlebarsjs.com/guide/), the following should be clear.  You need to understand the meaning of partials, helpers, and contextForDynamic.
 
