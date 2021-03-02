@@ -1,8 +1,12 @@
 ![handlebar](images/handlebars.gif)
 
-One goal of the geenee-rate package is to make it as simple as possible to use handlebars.  The package gives you a lot of built in context and other tools to make it easier to create complex file templates quickly.
+One goal of the `geenee-rate` package is to make it as simple as possible to use handlebars.
 
-Once you know the basics of [Handlebars](https://handlebarsjs.com/guide/), the following should be clear.  You need to understand the meaning of partials, helpers, and contextForDynamic.
+It provides the major packages for built-in handlers, as well as allowing you simple management of partials and helpers of your own (you can insert any that you want into the designated directories for your project.)
+
+The package gives you a lot of built in context and other tools to make it easier to create complex file templates quickly.
+
+Once you know the basics of [Handlebars](https://handlebarsjs.com/guide/), the following should be clear.  You need to understand the meaning of partials, helpers, and context.
 
 # Partials
 You have access everywhere to the full list of partials in the `partials` directory.  A partial is specified within a Handlebars file of the same name (not counting the file extension).  You can add as many as you like, and create as many subdirectories as you need.  But, there are two naming constraints:
@@ -29,7 +33,9 @@ There are three sources for helpers currently at your disposal in `geenee-rate`:
     See [this example](https://github.com/YizYah/basicNsFrontTemplate/tree/master/helpers) for some ideas.
 
 # Context
-Your `.hbs` templates for standard, static and dynamic files are passed a rich context automatically that is derived from your template's configuration and values in an ns file.
+The context is provided based upon the three types of files contain in geenee templates: standard, static and dynamic.
+
+Your `.hbs` templates for standard, static and dynamic files are passed a rich context automatically that is derived from your template's configuration and values in a geenee settings file (ns.yml).
 
 The context varies a bit for each of the three types of files (standard, static and dynamic), as specified below.
 
