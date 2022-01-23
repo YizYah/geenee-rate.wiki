@@ -46,7 +46,49 @@ In addition to the [shared elements above](#shared-context-elements), a static c
     * **sources**: all units.  For each, there is a `sourceConst` which is recommended as a consistent way to refer programmatically to the unit, and `sourceId` if the ns file defines it in a `backend` section.
     * **types**: all types.  For each, there are `typeConst` and `typeId`, analogous to `sourceConst` and `sourceId` for types.
     * **actionTypes**.  For each there is `actionType` and `actions`.  Each action has `actionConst` and `actionId`.
-    
+
+## Example of Static Context
+
+### Step 1: update the config file
+For an example, you could create a type called `game`.  Say it's a got a single file type for showing game info.  You can call it `gameInfo`.
+
+```
+static:
+  game:
+    files:
+      gameInfo.js:
+        name: __slug__Stats
+        suffix: 'Stats.js'
+        directory: src/games
+```
+
+### Step 2: add specs
+Decide what you need for each game.  Say you have `owner`, `website`, and `rules`.  So you need to add to a sample nsInfo the specs.  Here's a json version, but normally you'll have a yml form of the same:
+```
+        game: {
+            sample1: {
+                slug: "Sample1",
+                specs: {
+                    name: "Sample1",
+                    owner: "Owner1,
+                    rules: "Everyone for themselves.  May the best win."
+                },
+            },
+```
+Make sure to add to your template README what specs must be added for every game for an example.
+
+### Step 3: create the template for each file
+Place `gameInfo.js.hbs` inside of the `static` directory.  It is a typical handlebars file.
+
+A Simple `gameInfo.js` may look like this:
+```
+export const {{specs.name}}GameInfo = {
+    name: {{specs.name}},
+    owner: {{specs.owner}},
+    rules: {{specs.rules}}
+}
+```
+
 # Dynamic Context
 In addition to the [shared elements above](#shared-context-elements), a dynamic context contains these elements:
     * nodeTypes, dataTypes, and boilerPlateInfo, derived from the config
