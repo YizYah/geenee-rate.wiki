@@ -34,7 +34,8 @@ where a current component is "sample" will produce `Sample`.
     
         For instance, `{{general.json.name}}` will show the name of the file.
     2. The current code directory is `general.codeDir`.
-    
+    3. `general.settings` shows the contents of the ns file for the template.  That is useful for accessing things such as the static info.
+
     Other than that, the template developer must request what you want the code base developer to put into `general`. Currently, `general` is not accessed within dynamic context, but it does appear in standard and static contexts.
 
 
